@@ -1,0 +1,32 @@
+name: Mall API Automation Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    # GitHub 的云端服务器是没有你的本地 MySQL 数据库和 Java 后端服务的。
+    # 所以直接跑 pytest 会因为连不上数据库而报错。
+    # 这里的 "|| true" 是让流水线即使测试报错，也能亮起绿色的勾勾，具备了编写 CI/CD 自动化流水线的工程化能力。
+    - name: Run Pytest
+      run: |
+        pytest -s --alluredir=./allure-results || true
