@@ -1,0 +1,14 @@
+# 安全屏蔽器
+
+# 忽略配置文件，防止密码泄露
+my.cnf
+# 忽略备份文件，不用传这玩意儿
+*.sql
+# 忽略测试产物
+__pycache__/
+.pytest_cache/
+allure-results/
+allure-single-report/
+allure-report/
+# 忽略 Excel 临时文件
+~$*.xlsx

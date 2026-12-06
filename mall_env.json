@@ -1,0 +1,34 @@
+{
+	"id": "59fc860d-f5c1-4d8c-a24f-8831e76f61b0",
+	"name": "mall",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "bearerToken",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "newBrandId",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "newBrandName",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-12-05T15:11:10.531Z",
+	"_postman_exported_using": "Postman/11.91.0"
+}

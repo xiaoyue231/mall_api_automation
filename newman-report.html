@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en" style="overflow-y: scroll;">
+<head>
+  <meta charset="UTF-8">
+  <title>Newman Summary Report</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.2/styles/default.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/v/bs4/dt-1.10.18/datatables.min.css"/>
+
+<style>
+code.renderMarkdown table, code.renderMarkdown th, code.renderMarkdown td {
+    border: 1px solid black;
+    width: max-content;
+    padding: .75rem;
+}
+
+.theme-dark {
+    --background-color: #222;
+    --bg-card-deck: #444444;
+    --text-color: #ccd2d8;
+    --tab-border: solid 1px #444;
+    --success: #3c9372;
+    --failure: #c24a3f;
+    --warning: #d28c23;
+    --info: #4083b6;
+    --badge-outline: #3c9372;
+    --badge-bg: #cdd3db;
+    --badge-text: #ccd2d9;
+    --failure-row: #c24a3f;
+    --warning-row: #d28c23;
+    --card-bg: #444;
+    --card-footer: #4f5758;
+    --form-input: #ececb5;
+    --hov-text: #d2dae5;
+    --h4-text: #ccd1d9;
+}
+
+.theme-light {
+    --tab-border: solid 1px #fff;
+    --text-color: #000000;
+    --success: #42a745;
+    --failure: #dc3544;
+    --warning: #f4c10b;
+    --info: #49a1b8;
+    --badge-outline: #040411;
+    --badge-bg: #f8f9fa;
+    --badge-text: #fff;
+    --failure-row: #f5c6cb;
+    --warning-row: #ffeeba;
+    --card-bg: #f7f7f7;
+    --hov-text: #fff;
+    --h4-text: #ffffff;
+}
+
+body {
+  padding-top:30px;
+  background-color: var(--background-color)!important;
+  color: var(--text-color);
+}
+
+#execution-data {
+  padding: 10px;
+  border: var(--tab-border);
+  border-top: none;
+}
+
+.nav-tabs {
+  padding-top: 10px;
+  height: 105px;
+  overflow-y: auto;
+}
+
+body.theme-dark .card-header {
+    background-color: #444;
+}
+
+body.theme-light .card-header {
+    background-color: #f7f7f7;
+}
+
+.card-footer {
+    padding: .75rem 1.25rem;
+    background-color: var(--card-footer);
+}
+
+.card-deck {
+    background-color: var(--bg-card-deck)!important;
+}
+.form-control {
+    background: var(--form-input);
+}
+
+.custom-tab {
+  padding: 10px 15px;
+  margin-right: 0px;
+  height: 47px;
+  width: 69px;
+  text-align: center;
+  border: var(--tab-border);
+  border-bottom: none;
+  cursor:pointer;
+}
+
+body.theme-dark .text-white {
+    color: #ccd2d9!important;
+}
+h4 {
+    color: var(--h4-text);
+}
+
+body.theme-dark h1 {
+    color: #ccd2da;
+}
+
+body.theme-dark .bg-light>td {
+    background: #4f5858!important;
+}
+
+body.theme-dark .hljs {
+    background: #0a0a0ab0!important;
+    color: #8d8787!important;
+}
+
+.bg-info {
+    background-color: var(--info)!important;
+}
+.bg-success {
+    background-color: var(--success)!important;
+}
+
+.alert-success {
+    background-color: var(--success)!important;
+}
+
+.alert-warning {
+    background-color: var(--warning)!important;
+}
+
+.alert-info {
+    background-color: var(--info)!important;
+}
+
+.bg-warning {
+    background-color: var(--warning)!important;
+}
+
+.badge-warning {
+    color: var(--badge-text)!important;
+    background-color: var(--warning)!important;
+}
+
+.table-warning>td {
+    background-color: var(--warning-row);
+}
+
+.alert-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-dark .alert-dark {
+    background-color: #636467!important;
+}
+
+body.theme-dark .text-dark {
+    color: #d1dae4!important;
+}
+
+body.theme-dark .badge-light {
+    color: #212529;
+    background-color: #cdd3db;
+}
+
+body.theme-light .badge-light {
+    color: #212529;
+    background-color: #f8f9fa;
+}
+body.theme-light .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-dark .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+.table-danger>td {
+    background-color: var(--failure-row);
+}
+
+body.theme-dark .table .thead-light th {
+    background-color: #4f5858!important;
+    border-color: #dee2e6!important;
+    color: #ccd2d8!important;
+}
+
+.itPassed {
+  background: var(--success);
+  color: white;
+}
+.itFailed {
+  background: var(--failure);
+  color: white;
+}
+
+.resultsInfoPass {
+  color: var(--success);
+  padding-top: 4px;
+}
+
+.resultsInfoFail {
+  color: var(--failure);
+  padding-top: 4px;
+}
+
+.badge-outline-success {
+  color: var(--success);
+  border: 1px solid var(--success);
+  background-color: transparent;
+}
+
+.badge-outline {
+  color: var(--badge-outline);
+  border: 1px solid var(--badge-outline);
+  background-color: transparent;
+}
+
+.btn-outline-success {
+    color: var(--success)!important;
+    border-color: var(--success)!important;
+}
+
+.backToTop:hover {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--hov-text)!important;
+}
+
+.btn-outline-success:hover {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--hov-text)!important;
+}
+
+.btn-outline-secondary {
+  background-color: var(--success)!important;
+  color: var(--hov-text)!important;
+}
+
+body.theme-dark .env-heading {
+    color: #ccd2d9!important;
+}
+
+body, html {
+  height:100%;
+}
+
+.card {
+  overflow:hidden;
+}
+
+body.theme-dark .card-body {
+    background-color: #444;
+}
+
+body.theme-light .card-body {
+    background-color: #f7f7f7;
+}
+
+body.theme-dark .card-body .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-light .card-body .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+.card-body .rotate {
+  z-index: 8;
+  float: right;
+  height: 100%;
+}
+
+.card-body .rotate i {
+  color: #14141426;
+  position: absolute;
+  left: 0;
+  left: auto;
+  right: -10px;
+  bottom: 0;
+  display: block;
+  -webkit-transform: rotate(-44deg);
+  -moz-transform: rotate(-44deg);
+  -o-transform: rotate(-44deg);
+  -ms-transform: rotate(-44deg);
+  transform: rotate(-44deg);
+}
+
+.dyn-height {
+  max-height:350px;
+  overflow-y:auto;
+}
+
+.nav-pills .nav-link.active {
+  background-color: transparent!important;
+}
+
+.backToTop {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  z-index: 99;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.card-header .fa {
+  transition: .3s transform ease-in-out;
+}
+.card-header .collapsed .fa {
+  transform: rotate(90deg);
+}
+
+.single-line-tabs {
+  padding-top: 10px;
+  height: 60px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 0px;
+  bottom: 4px;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+  box-shadow: 0 0px 15px #2020203d;
+  background: white;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input:checked + .slider {
+  background-color: #4083b6;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #4083b6;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(24px);
+  -ms-transform: translateX(24px);
+  transform: translateX(24px);
+  background: white;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+table.dataTable td, table.dataTable tr {
+    vertical-align: middle;
+}
+
+body.theme-dark code {
+    color: #ccd2d8!important;
+}
+
+body.theme-light code {
+    color: #000000!important;
+}
+
+.text-wrap {
+    word-wrap: break-word; 
+    min-width: 600px; 
+    max-width: 600px; 
+    white-space: normal;
+}
+
+</style>
+</head>
+<body class="theme-dark">
+<script>
+    function setTheme(themeName) {
+        localStorage.setItem('theme', themeName);
+        document.body.className = themeName;
+    }
+
+    function toggleTheme() {
+        if (localStorage.getItem('theme') === 'theme-light') {
+            setTheme('theme-dark');
+        } else {
+            setTheme('theme-light');
+        }
+    }
+</script>
+  <div class="container">
+        <div class="container">
+            <label>Light</label>
+            <label id="switch" class="switch">
+                <input type="checkbox" onchange="toggleTheme()" id="slider">
+                <span class="slider round"></span>
+            </label>
+            <label>Dark</label>
+        </div>
+        <div class="card">
+        <div class="card-header">
+            <ul class="nav nav-pills mb-3 nav-justified" id="pills-tab" role="tablist">
+            <li class="nav-item bg-info active" data-toggle="tooltip" title="Click to view the Summary">
+                <a class="nav-link text-white" id="pills-summary-tab" data-toggle="pill" href="#pills-summary" role="tab" aria-controls="pills-summary" aria-selected="true">Summary</a>
+            </li>
+            <li class="nav-item bg-success" data-toggle="tooltip" title="Click to view the Requests">
+                <a class="nav-link text-white" id="pills-requests-tab" data-toggle="pill" href="#pills-requests" role="tab" aria-controls="pills-requests" aria-selected="false">Total Requests <span class="badge badge-light">7</span></a>
+            </li>
+            <li class="nav-item bg-danger" data-toggle="tooltip" title="Click to view the Failed Tests">
+                <a class="nav-link text-white" id="pills-failed-tab" data-toggle="pill" href="#pills-failed" role="tab" aria-controls="pills-failed" aria-selected="false">Failed Tests <span class="badge badge-light">0</span></a>
+            </li>
+            <li class="nav-item bg-warning" data-toggle="tooltip" title="Click to view the Skipped Tests">
+                <a class="nav-link text-white" id="pills-skipped-tab" data-toggle="pill" href="#pills-skipped" role="tab" aria-controls="pills-skipped" aria-selected="false">Skipped Tests <span class="badge badge-light">0</span></a>
+            </li>
+            </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-summary" role="tabcard" aria-labelledby="pills-summary-tab">
+<div class="row">
+  <div class="col-md-9 col-lg-12 main">
+   <h1 class="display-2 text-center">Newman Run Dashboard</h1>
+   <h5 class="text-center">Sunday, 06 December 2026 10:42:06</h5>
+   <div class="row">
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-success">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-retweet fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Iterations</h6>
+       <h1 class="display-1">1</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-danger">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-list fa-4x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Assertions</h6>
+       <h1 class="display-1">12</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-info">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-plus-circle fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Failed Tests</h6>
+       <h1 class="display-1">0</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-warning">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-share fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Skipped Tests</h6>
+       <h1 class="display-1">0</h1>
+      </div>
+     </div>
+    </div>
+   </div>
+   <hr>
+    <div class="row">
+    <div class="col">
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">File Information</h5>
+                <span><i class="fas fa-file-code"></i></span><strong> Collection:</strong> mall核心冒烟测试<br>
+                
+                <span><i class="fas fa-file-code"></i></span><strong> Environment:</strong> mall<br>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">Timings and Data</h5>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Total run duration:</strong> 935ms<br>
+                <span><i class="fas fa-database"></i></span><strong> Total data received:</strong> 13.92KB<br>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Average response time:</strong> 46ms<br>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="thead-inverse">
+                    <tr class="text-center">
+                        <th class="text-uppercase">Summary Item</th>
+                        <th class="text-uppercase">Total</th>
+                        <th class="text-uppercase">Failed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Requests</td>
+                        <td class="text-center">7</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <td>Prerequest Scripts</td>
+                        <td class="text-center">8</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <td>Test Scripts</td>
+                        <td class="text-center">14</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr class="">
+                        <td>Assertions</td>
+                        <td class="text-center">12</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr class="">
+                        <td>Skipped Tests</td>
+                        <td class="text-center">0</td>
+                        <td class="text-center">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    <hr>
+   </div>
+   </div>
+  </div>
+ </div>
+        </div>
+            <div class="tab-pane fade" id="pills-failed" role="tabcard" aria-labelledby="pills-failed-tab">
+                <button id="topOfFailuresScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+                <div class="alert alert-success text-uppercase text-center">
+                     <br><br><h1 class="text-center">There are no failed tests <span><i class="far fa-thumbs-up"></i></span></h1><br><br>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-skipped" role="tabcard" aria-labelledby="pills-skipped-tab">
+                <button id="topOfSkippedScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+                <div class="alert alert-success text-uppercase text-center">
+                    <br><br><h1 class="text-center">There are no skipped tests <span><i class="far fa-thumbs-up"></i></span></h1><br><br>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-requests" role="tabcard" aria-labelledby="pills-requests-tab">
+
+            <button id="topOfRequestsScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+            <div class="btn-group float-right" role="group" aria-label="Button Group">
+                <button id="openAll" class="btn btn-outline-success btn-sm float-right" style="text-align: center; width: 140px;">Expand Folders</button>
+                <button id="openAllRequests" class="btn btn-outline-success btn-sm float-right" style="text-align: center; width: 140px;">Expand Requests</button>
+            </div>
+
+    <div class="text-uppercase" id="execution-menu">
+        <h5>1 Iteration available to view</h5>
+        
+        <nav class="table-responsive">
+        <ul class="nav single-line-tabs" id="iterationList">
+        </ul>
+        </nav>
+    </div>
+    <h6 class="text-uppercase text-muted" id="iterationSelected" style="padding-top: 10px;"></h6>
+	<div class="tab-content" id="execution-data">
+            <div id="folder-7dabc433-2638-4830-96d5-93954078d494" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-7dabc433-2638-4830-96d5-93954078d494" aria-expanded="false" aria-controls="collapse" id="requests-7dabc433-2638-4830-96d5-93954078d494" class="collapsed text-white z-block">
+                    Iteration: 1 - 登录以后返回token <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-7dabc433-2638-4830-96d5-93954078d494" class="collapse" aria-labelledby="requests-7dabc433-2638-4830-96d5-93954078d494">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/admin/login" target="_blank">http://localhost:8080/admin/login</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 204ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 235B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Type</td>
+                                                        <td class="text-wrap">application/json</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">920897a3-e93f-4cca-a293-cba746595b9e</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">49</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
+                                        <div class="dyn-height">
+                                            <pre><code id="copyReqText-0" class="prettyPrint">{
+          &quot;password&quot;: &quot;123456&quot;,
+          &quot;username&quot;: &quot;admin&quot;
+        }</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyReqText-0">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:05 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-0cca7cd2-e164-41da-8eba-8585b8d09fc7" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:{&quot;tokenHead&quot;:&quot;Bearer &quot;,&quot;token&quot;:&quot;eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg&quot;}}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-0cca7cd2-e164-41da-8eba-8585b8d09fc7">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >业务码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >登录成功</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-6ee9786f-829e-4399-b3de-c17911b18637" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-6ee9786f-829e-4399-b3de-c17911b18637" aria-expanded="false" aria-controls="collapse" id="requests-6ee9786f-829e-4399-b3de-c17911b18637" class="collapsed text-white z-block">
+                    Iteration: 1 - 添加品牌 <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-6ee9786f-829e-4399-b3de-c17911b18637" class="collapse" aria-labelledby="requests-6ee9786f-829e-4399-b3de-c17911b18637">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/brand/create" target="_blank">http://localhost:8080/brand/create</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 22ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 46B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Type</td>
+                                                        <td class="text-wrap">application/json</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Authorization</td>
+                                                        <td class="text-wrap">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">a8b097ed-596b-4c0b-81fd-4e898c4be3f7</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">188</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
+                                        <div class="dyn-height">
+                                            <pre><code id="copyReqText-1" class="prettyPrint">{
+          &quot;logo&quot;: &quot;测试logo&quot;,
+          &quot;name&quot;: &quot;AutoBrand_1796524925586&quot;,
+          &quot;firstLetter&quot;: &quot;t&quot;,
+          &quot;sort&quot;: 1,
+          &quot;factoryStatus&quot;: 1,
+          &quot;showStatus&quot;: 1,
+          &quot;bigPic&quot;: &quot;string&quot;,
+          &quot;brandStory&quot;: &quot;string&quot;
+        }
+        </code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyReqText-1">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:05 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-566217ca-02fb-4c31-bdb0-048baa27c4fc" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:1}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-566217ca-02fb-4c31-bdb0-048baa27c4fc">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >创建成功</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">1</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-8b61a8fa-79d2-4f74-a9ab-365637d2f714" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714" aria-expanded="false" aria-controls="collapse" id="requests-8b61a8fa-79d2-4f74-a9ab-365637d2f714" class="collapsed text-white z-block">
+                    Iteration: 1 - 根据品牌名称分页获取品牌列表 <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714" class="collapse" aria-labelledby="requests-8b61a8fa-79d2-4f74-a9ab-365637d2f714">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/brand/list?keyword&#x3D;AutoBrand_1796524925586" target="_blank">http://localhost:8080/brand/list?keyword&#x3D;AutoBrand_1796524925586</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 23ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 310B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Authorization</td>
+                                                        <td class="text-wrap">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">f14edc32-c5ce-4573-9917-9942607050bb</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:05 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-f515765f-bba3-4cb9-8021-60cfc790364e" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:{&quot;pageNum&quot;:1,&quot;pageSize&quot;:5,&quot;totalPage&quot;:1,&quot;total&quot;:1,&quot;list&quot;:[{&quot;id&quot;:61,&quot;name&quot;:&quot;AutoBrand_1796524925586&quot;,&quot;firstLetter&quot;:&quot;t&quot;,&quot;sort&quot;:1,&quot;factoryStatus&quot;:1,&quot;showStatus&quot;:1,&quot;productCount&quot;:null,&quot;productCommentCount&quot;:null,&quot;logo&quot;:&quot;测试logo&quot;,&quot;bigPic&quot;:&quot;string&quot;,&quot;brandStory&quot;:null}]}}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-f515765f-bba3-4cb9-8021-60cfc790364e">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >查询成功</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">1</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-50f65ee6-13ea-4a3e-80cc-9297b1b22811" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811" aria-expanded="false" aria-controls="collapse" id="requests-50f65ee6-13ea-4a3e-80cc-9297b1b22811" class="collapsed text-white z-block">
+                    Iteration: 1 - 批量删除品牌 <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811" class="collapse" aria-labelledby="requests-50f65ee6-13ea-4a3e-80cc-9297b1b22811">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/brand/delete/batch?ids&#x3D;61" target="_blank">http://localhost:8080/brand/delete/batch?ids&#x3D;61</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 18ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 46B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Authorization</td>
+                                                        <td class="text-wrap">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">6a2477fb-4998-47e0-9e90-57aaf1b791b2</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">0</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:05 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-f229e3c3-634c-40c2-9088-c492d5be90cd" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:1}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-f229e3c3-634c-40c2-9088-c492d5be90cd">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >状态码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >业务码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-4d292a46-0deb-4d33-adae-e6cb20cf7ac1" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1" aria-expanded="false" aria-controls="collapse" id="requests-4d292a46-0deb-4d33-adae-e6cb20cf7ac1" class="collapsed text-white z-block">
+                    Iteration: 1 - 查询订单 <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1" class="collapse" aria-labelledby="requests-4d292a46-0deb-4d33-adae-e6cb20cf7ac1">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/order/list?pageSize&#x3D;5&amp;pageNum&#x3D;1" target="_blank">http://localhost:8080/order/list?pageSize&#x3D;5&amp;pageNum&#x3D;1</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 24ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 5.41KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Authorization</td>
+                                                        <td class="text-wrap">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">02148b0c-6efb-4ad4-954d-3ce20bedbd59</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:05 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-437c272a-33c7-467b-9dd9-a81bc22f0c7d" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:{&quot;pageNum&quot;:1,&quot;pageSize&quot;:5,&quot;totalPage&quot;:10,&quot;total&quot;:48,&quot;list&quot;:[{&quot;id&quot;:12,&quot;memberId&quot;:1,&quot;couponId&quot;:2,&quot;orderSn&quot;:&quot;201809150101000001&quot;,&quot;createTime&quot;:&quot;2018-09-15T04:24:27.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;totalAmount&quot;:18732.00,&quot;payAmount&quot;:16377.75,&quot;freightAmount&quot;:20.00,&quot;promotionAmount&quot;:2344.25,&quot;integrationAmount&quot;:0.00,&quot;couponAmount&quot;:10.00,&quot;discountAmount&quot;:10.00,&quot;payType&quot;:0,&quot;sourceType&quot;:1,&quot;status&quot;:4,&quot;orderType&quot;:0,&quot;deliveryCompany&quot;:&quot;&quot;,&quot;deliverySn&quot;:&quot;&quot;,&quot;autoConfirmDay&quot;:15,&quot;integration&quot;:13284,&quot;growth&quot;:13284,&quot;promotionInfo&quot;:&quot;单品促销,打折优惠：满3件，打7.50折,满减优惠：满1000.00元，减120.00元,满减优惠：满1000.00元，减120.00元,无优惠&quot;,&quot;billType&quot;:null,&quot;billHeader&quot;:null,&quot;billContent&quot;:null,&quot;billReceiverPhone&quot;:null,&quot;billReceiverEmail&quot;:null,&quot;receiverName&quot;:&quot;string&quot;,&quot;receiverPhone&quot;:&quot;string&quot;,&quot;receiverPostCode&quot;:&quot;string&quot;,&quot;receiverProvince&quot;:&quot;string&quot;,&quot;receiverCity&quot;:&quot;string&quot;,&quot;receiverRegion&quot;:&quot;string&quot;,&quot;receiverDetailAddress&quot;:&quot;string&quot;,&quot;note&quot;:&quot;111&quot;,&quot;confirmStatus&quot;:0,&quot;deleteStatus&quot;:0,&quot;useIntegration&quot;:null,&quot;paymentTime&quot;:null,&quot;deliveryTime&quot;:null,&quot;receiveTime&quot;:null,&quot;commentTime&quot;:null,&quot;modifyTime&quot;:&quot;2026-10-29T15:47:30.000+00:00&quot;},{&quot;id&quot;:13,&quot;memberId&quot;:1,&quot;couponId&quot;:2,&quot;orderSn&quot;:&quot;201809150102000002&quot;,&quot;createTime&quot;:&quot;2018-09-15T06:24:29.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;totalAmount&quot;:18732.00,&quot;payAmount&quot;:16377.75,&quot;freightAmount&quot;:0.00,&quot;promotionAmount&quot;:2344.25,&quot;integrationAmount&quot;:0.00,&quot;couponAmount&quot;:10.00,&quot;discountAmount&quot;:0.00,&quot;payType&quot;:1,&quot;sourceType&quot;:1,&quot;status&quot;:4,&quot;orderType&quot;:0,&quot;deliveryCompany&quot;:&quot;string&quot;,&quot;deliverySn&quot;:&quot;string&quot;,&quot;autoConfirmDay&quot;:15,&quot;integration&quot;:13284,&quot;growth&quot;:13284,&quot;promotionInfo&quot;:&quot;单品促销,打折优惠：满3件，打7.50折,满减优惠：满1000.00元，减120.00元,满减优惠：满1000.00元，减120.00元,无优惠&quot;,&quot;billType&quot;:null,&quot;billHeader&quot;:null,&quot;billContent&quot;:null,&quot;billReceiverPhone&quot;:null,&quot;billReceiverEmail&quot;:null,&quot;receiverName&quot;:&quot;大梨&quot;,&quot;receiverPhone&quot;:&quot;18033441849&quot;,&quot;receiverPostCode&quot;:&quot;518000&quot;,&quot;receiverProvince&quot;:&quot;广东省&quot;,&quot;receiverCity&quot;:&quot;深圳市&quot;,&quot;receiverRegion&quot;:&quot;福田区&quot;,&quot;receiverDetailAddress&quot;:&quot;东晓街道&quot;,&quot;note&quot;:null,&quot;confirmStatus&quot;:0,&quot;deleteStatus&quot;:0,&quot;useIntegration&quot;:1000,&quot;paymentTime&quot;:&quot;2018-10-11T06:04:19.000+00:00&quot;,&quot;deliveryTime&quot;:&quot;2026-10-30T12:12:15.000+00:00&quot;,&quot;receiveTime&quot;:null,&quot;commentTime&quot;:null,&quot;modifyTime&quot;:null},{&quot;id&quot;:14,&quot;memberId&quot;:1,&quot;couponId&quot;:2,&quot;orderSn&quot;:&quot;201809130101000001&quot;,&quot;createTime&quot;:&quot;2018-09-13T08:57:40.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;totalAmount&quot;:18732.00,&quot;payAmount&quot;:16377.75,&quot;freightAmount&quot;:0.00,&quot;promotionAmount&quot;:2344.25,&quot;integrationAmount&quot;:0.00,&quot;couponAmount&quot;:10.00,&quot;discountAmount&quot;:0.00,&quot;payType&quot;:2,&quot;sourceType&quot;:1,&quot;status&quot;:4,&quot;orderType&quot;:0,&quot;deliveryCompany&quot;:&quot;顺丰快递&quot;,&quot;deliverySn&quot;:&quot;201707196398345&quot;,&quot;autoConfirmDay&quot;:15,&quot;integration&quot;:13284,&quot;growth&quot;:13284,&quot;promotionInfo&quot;:&quot;单品促销,打折优惠：满3件，打7.50折,满减优惠：满1000.00元，减120.00元,满减优惠：满1000.00元，减120.00元,无优惠&quot;,&quot;billType&quot;:null,&quot;billHeader&quot;:null,&quot;billContent&quot;:null,&quot;billReceiverPhone&quot;:null,&quot;billReceiverEmail&quot;:null,&quot;receiverName&quot;:&quot;大梨&quot;,&quot;receiverPhone&quot;:&quot;18033441849&quot;,&quot;receiverPostCode&quot;:&quot;518000&quot;,&quot;receiverProvince&quot;:&quot;广东省&quot;,&quot;receiverCity&quot;:&quot;深圳市&quot;,&quot;receiverRegion&quot;:&quot;福田区&quot;,&quot;receiverDetailAddress&quot;:&quot;东晓街道&quot;,&quot;note&quot;:null,&quot;confirmStatus&quot;:1,&quot;deleteStatus&quot;:0,&quot;useIntegration&quot;:null,&quot;paymentTime&quot;:&quot;2018-10-13T05:44:04.000+00:00&quot;,&quot;deliveryTime&quot;:&quot;2018-10-16T05:43:41.000+00:00&quot;,&quot;receiveTime&quot;:&quot;2022-11-11T08:19:34.000+00:00&quot;,&quot;commentTime&quot;:null,&quot;modifyTime&quot;:null},{&quot;id&quot;:29,&quot;memberId&quot;:1,&quot;couponId&quot;:null,&quot;orderSn&quot;:&quot;202002250100000003&quot;,&quot;createTime&quot;:&quot;2020-02-25T08:07:58.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;totalAmount&quot;:540.00,&quot;payAmount&quot;:540.00,&quot;freightAmount&quot;:0.00,&quot;promotionAmount&quot;:0.00,&quot;integrationAmount&quot;:0.00,&quot;couponAmount&quot;:0.00,&quot;discountAmount&quot;:0.00,&quot;payType&quot;:0,&quot;sourceType&quot;:1,&quot;status&quot;:4,&quot;orderType&quot;:0,&quot;deliveryCompany&quot;:null,&quot;deliverySn&quot;:null,&quot;autoConfirmDay&quot;:null,&quot;integration&quot;:0,&quot;growth&quot;:0,&quot;promotionInfo&quot;:&quot;无优惠,无优惠&quot;,&quot;billType&quot;:null,&quot;billHeader&quot;:null,&quot;billContent&quot;:null,&quot;billReceiverPhone&quot;:null,&quot;billReceiverEmail&quot;:null,&quot;receiverName&quot;:&quot;大梨&quot;,&quot;receiverPhone&quot;:&quot;18033441849&quot;,&quot;receiverPostCode&quot;:&quot;518000&quot;,&quot;receiverProvince&quot;:&quot;广东省&quot;,&quot;receiverCity&quot;:&quot;深圳市&quot;,&quot;receiverRegion&quot;:&quot;南山区&quot;,&quot;receiverDetailAddress&quot;:&quot;科兴科学园&quot;,&quot;note&quot;:null,&quot;confirmStatus&quot;:0,&quot;deleteStatus&quot;:0,&quot;useIntegration&quot;:null,&quot;paymentTime&quot;:null,&quot;deliveryTime&quot;:null,&quot;receiveTime&quot;:null,&quot;commentTime&quot;:null,&quot;modifyTime&quot;:null},{&quot;id&quot;:30,&quot;memberId&quot;:1,&quot;couponId&quot;:null,&quot;orderSn&quot;:&quot;202002250100000004&quot;,&quot;createTime&quot;:&quot;2020-02-25T08:50:13.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;totalAmount&quot;:240.00,&quot;payAmount&quot;:240.00,&quot;freightAmount&quot;:20.00,&quot;promotionAmount&quot;:0.00,&quot;integrationAmount&quot;:0.00,&quot;couponAmount&quot;:0.00,&quot;discountAmount&quot;:10.00,&quot;payType&quot;:0,&quot;sourceType&quot;:1,&quot;status&quot;:3,&quot;orderType&quot;:0,&quot;deliveryCompany&quot;:&quot;顺丰快递&quot;,&quot;deliverySn&quot;:&quot;12333333&quot;,&quot;autoConfirmDay&quot;:null,&quot;integration&quot;:0,&quot;growth&quot;:0,&quot;promotionInfo&quot;:&quot;无优惠&quot;,&quot;billType&quot;:null,&quot;billHeader&quot;:null,&quot;billContent&quot;:null,&quot;billReceiverPhone&quot;:null,&quot;billReceiverEmail&quot;:null,&quot;receiverName&quot;:&quot;大梨&quot;,&quot;receiverPhone&quot;:&quot;18033441849&quot;,&quot;receiverPostCode&quot;:&quot;518000&quot;,&quot;receiverProvince&quot;:&quot;广东省&quot;,&quot;receiverCity&quot;:&quot;深圳市&quot;,&quot;receiverRegion&quot;:&quot;南山区&quot;,&quot;receiverDetailAddress&quot;:&quot;科兴科学园&quot;,&quot;note&quot;:null,&quot;confirmStatus&quot;:1,&quot;deleteStatus&quot;:0,&quot;useIntegration&quot;:null,&quot;paymentTime&quot;:&quot;2020-02-25T08:53:29.000+00:00&quot;,&quot;deliveryTime&quot;:&quot;2020-02-25T08:54:03.000+00:00&quot;,&quot;receiveTime&quot;:&quot;2020-05-17T11:38:15.000+00:00&quot;,&quot;commentTime&quot;:null,&quot;modifyTime&quot;:&quot;2020-02-25T08:52:51.000+00:00&quot;}]}}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-437c272a-33c7-467b-9dd9-a81bc22f0c7d">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >状态码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >业务码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-89b56b61-59eb-4c78-9854-792a9b9dcad6" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6" aria-expanded="false" aria-controls="collapse" id="requests-89b56b61-59eb-4c78-9854-792a9b9dcad6" class="collapsed text-white z-block">
+                    Iteration: 1 - 分页查询退货申请 <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6" class="collapse" aria-labelledby="requests-89b56b61-59eb-4c78-9854-792a9b9dcad6">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/returnApply/list?pageSize&#x3D;5&amp;pageNum&#x3D;1" target="_blank">http://localhost:8080/returnApply/list?pageSize&#x3D;5&amp;pageNum&#x3D;1</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 17ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 2.77KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Authorization</td>
+                                                        <td class="text-wrap">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">62b8fa5b-435b-4023-96d1-f0e1d7c1bdae</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:06 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-4df43b1b-c145-4185-ad08-9b8b8b50e4e0" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:{&quot;pageNum&quot;:1,&quot;pageSize&quot;:5,&quot;totalPage&quot;:5,&quot;total&quot;:21,&quot;list&quot;:[{&quot;id&quot;:3,&quot;orderId&quot;:null,&quot;companyAddressId&quot;:null,&quot;productId&quot;:null,&quot;orderSn&quot;:null,&quot;createTime&quot;:&quot;2018-10-17T06:34:57.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;returnAmount&quot;:null,&quot;returnName&quot;:&quot;大梨&quot;,&quot;returnPhone&quot;:null,&quot;status&quot;:2,&quot;handleTime&quot;:&quot;2022-11-11T02:16:18.000+00:00&quot;,&quot;productPic&quot;:null,&quot;productName&quot;:null,&quot;productBrand&quot;:null,&quot;productAttr&quot;:null,&quot;productCount&quot;:1,&quot;productPrice&quot;:null,&quot;productRealPrice&quot;:3585.98,&quot;reason&quot;:null,&quot;description&quot;:null,&quot;proofPics&quot;:null,&quot;handleNote&quot;:null,&quot;handleMan&quot;:null,&quot;receiveMan&quot;:null,&quot;receiveTime&quot;:null,&quot;receiveNote&quot;:null},{&quot;id&quot;:4,&quot;orderId&quot;:null,&quot;companyAddressId&quot;:null,&quot;productId&quot;:null,&quot;orderSn&quot;:null,&quot;createTime&quot;:&quot;2018-10-17T06:40:21.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;returnAmount&quot;:null,&quot;returnName&quot;:&quot;大梨&quot;,&quot;returnPhone&quot;:null,&quot;status&quot;:1,&quot;handleTime&quot;:&quot;2018-10-18T05:54:10.000+00:00&quot;,&quot;productPic&quot;:null,&quot;productName&quot;:null,&quot;productBrand&quot;:null,&quot;productAttr&quot;:null,&quot;productCount&quot;:1,&quot;productPrice&quot;:null,&quot;productRealPrice&quot;:2022.81,&quot;reason&quot;:null,&quot;description&quot;:null,&quot;proofPics&quot;:null,&quot;handleNote&quot;:null,&quot;handleMan&quot;:null,&quot;receiveMan&quot;:null,&quot;receiveTime&quot;:null,&quot;receiveNote&quot;:null},{&quot;id&quot;:5,&quot;orderId&quot;:null,&quot;companyAddressId&quot;:null,&quot;productId&quot;:null,&quot;orderSn&quot;:null,&quot;createTime&quot;:&quot;2018-10-17T06:44:18.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;returnAmount&quot;:null,&quot;returnName&quot;:&quot;大梨&quot;,&quot;returnPhone&quot;:null,&quot;status&quot;:2,&quot;handleTime&quot;:&quot;2018-10-18T05:55:28.000+00:00&quot;,&quot;productPic&quot;:null,&quot;productName&quot;:null,&quot;productBrand&quot;:null,&quot;productAttr&quot;:null,&quot;productCount&quot;:1,&quot;productPrice&quot;:null,&quot;productRealPrice&quot;:591.05,&quot;reason&quot;:null,&quot;description&quot;:null,&quot;proofPics&quot;:null,&quot;handleNote&quot;:null,&quot;handleMan&quot;:null,&quot;receiveMan&quot;:null,&quot;receiveTime&quot;:null,&quot;receiveNote&quot;:null},{&quot;id&quot;:8,&quot;orderId&quot;:null,&quot;companyAddressId&quot;:null,&quot;productId&quot;:null,&quot;orderSn&quot;:null,&quot;createTime&quot;:&quot;2018-10-17T06:44:18.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;returnAmount&quot;:null,&quot;returnName&quot;:&quot;大梨&quot;,&quot;returnPhone&quot;:null,&quot;status&quot;:3,&quot;handleTime&quot;:&quot;2018-10-18T05:57:12.000+00:00&quot;,&quot;productPic&quot;:null,&quot;productName&quot;:null,&quot;productBrand&quot;:null,&quot;productAttr&quot;:null,&quot;productCount&quot;:1,&quot;productPrice&quot;:null,&quot;productRealPrice&quot;:591.05,&quot;reason&quot;:null,&quot;description&quot;:null,&quot;proofPics&quot;:null,&quot;handleNote&quot;:null,&quot;handleMan&quot;:null,&quot;receiveMan&quot;:null,&quot;receiveTime&quot;:null,&quot;receiveNote&quot;:null},{&quot;id&quot;:9,&quot;orderId&quot;:null,&quot;companyAddressId&quot;:null,&quot;productId&quot;:null,&quot;orderSn&quot;:null,&quot;createTime&quot;:&quot;2018-10-17T06:34:57.000+00:00&quot;,&quot;memberUsername&quot;:&quot;test&quot;,&quot;returnAmount&quot;:null,&quot;returnName&quot;:&quot;大梨&quot;,&quot;returnPhone&quot;:null,&quot;status&quot;:2,&quot;handleTime&quot;:&quot;2018-10-24T07:44:56.000+00:00&quot;,&quot;productPic&quot;:null,&quot;productName&quot;:null,&quot;productBrand&quot;:null,&quot;productAttr&quot;:null,&quot;productCount&quot;:1,&quot;productPrice&quot;:null,&quot;productRealPrice&quot;:3585.98,&quot;reason&quot;:null,&quot;description&quot;:null,&quot;proofPics&quot;:null,&quot;handleNote&quot;:null,&quot;handleMan&quot;:null,&quot;receiveMan&quot;:null,&quot;receiveTime&quot;:null,&quot;receiveNote&quot;:null}]}}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-4df43b1b-c145-4185-ad08-9b8b8b50e4e0">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >状态码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >业务码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-1c449246-961a-47c8-9312-8c84a400ff47" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-1c449246-961a-47c8-9312-8c84a400ff47" aria-expanded="false" aria-controls="collapse" id="requests-1c449246-961a-47c8-9312-8c84a400ff47" class="collapsed text-white z-block">
+                    Iteration: 1 - 查询商品 <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-1c449246-961a-47c8-9312-8c84a400ff47" class="collapse" aria-labelledby="requests-1c449246-961a-47c8-9312-8c84a400ff47">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="http://localhost:8080/product/list?pageSize&#x3D;5&amp;pageNum&#x3D;1" target="_blank">http://localhost:8080/product/list?pageSize&#x3D;5&amp;pageNum&#x3D;1</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 20ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 5.12KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Authorization</td>
+                                                        <td class="text-wrap">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3OTY1MjQ5MjUsImV4cCI6MTc5NzEyOTcyNTQ2OH0.3NMbod50hqM06fLcA7aYWWi3EW_yHzpwS7v-xJwjLmg</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">cabe0ed1-5520-4a35-b993-4ee970a89895</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">localhost:8080</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Method</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">Access-Control-Request-Headers</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">no-cache, no-store, max-age&#x3D;0, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Pragma</td>
+                                                    <td class="text-wrap">no-cache</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Expires</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">DENY</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Sun, 06 Dec 2026 02:42:06 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Keep-Alive</td>
+                                                    <td class="text-wrap">timeout&#x3D;60</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-2afb9050-6632-4bf5-89ee-b8854e9e263a" class="prettyPrint">{&quot;code&quot;:200,&quot;message&quot;:&quot;操作成功&quot;,&quot;data&quot;:{&quot;pageNum&quot;:1,&quot;pageSize&quot;:5,&quot;totalPage&quot;:4,&quot;total&quot;:19,&quot;list&quot;:[{&quot;id&quot;:27,&quot;brandId&quot;:6,&quot;productCategoryId&quot;:19,&quot;feightTemplateId&quot;:0,&quot;productAttributeCategoryId&quot;:3,&quot;name&quot;:&quot;小米8 全面屏游戏智能手机 6GB+64GB 黑色 全网通4G 双卡双待&quot;,&quot;pic&quot;:&quot;http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/xiaomi.jpg&quot;,&quot;productSn&quot;:&quot;7437788&quot;,&quot;deleteStatus&quot;:0,&quot;publishStatus&quot;:1,&quot;newStatus&quot;:1,&quot;recommandStatus&quot;:1,&quot;verifyStatus&quot;:0,&quot;sort&quot;:0,&quot;sale&quot;:99,&quot;price&quot;:2699.00,&quot;promotionPrice&quot;:null,&quot;giftGrowth&quot;:2699,&quot;giftPoint&quot;:2699,&quot;usePointLimit&quot;:0,&quot;subTitle&quot;:&quot;骁龙845处理器，红外人脸解锁，AI变焦双摄，AI语音助手小米6X低至1299，点击抢购&quot;,&quot;originalPrice&quot;:2699.00,&quot;stock&quot;:100,&quot;lowStock&quot;:0,&quot;unit&quot;:&quot;&quot;,&quot;weight&quot;:0.00,&quot;previewStatus&quot;:0,&quot;serviceIds&quot;:&quot;1&quot;,&quot;keywords&quot;:&quot;&quot;,&quot;note&quot;:&quot;&quot;,&quot;albumPics&quot;:&quot;&quot;,&quot;detailTitle&quot;:&quot;&quot;,&quot;promotionStartTime&quot;:null,&quot;promotionEndTime&quot;:null,&quot;promotionPerLimit&quot;:0,&quot;promotionType&quot;:3,&quot;brandName&quot;:&quot;小米&quot;,&quot;productCategoryName&quot;:&quot;手机通讯&quot;,&quot;description&quot;:null,&quot;detailDesc&quot;:null,&quot;detailHtml&quot;:null,&quot;detailMobileHtml&quot;:null},{&quot;id&quot;:28,&quot;brandId&quot;:6,&quot;productCategoryId&quot;:19,&quot;feightTemplateId&quot;:0,&quot;productAttributeCategoryId&quot;:3,&quot;name&quot;:&quot;小米 红米5A 全网通版 3GB+32GB 香槟金 移动联通电信4G手机 双卡双待&quot;,&quot;pic&quot;:&quot;http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5a9d248cN071f4959.jpg&quot;,&quot;productSn&quot;:&quot;7437789&quot;,&quot;deleteStatus&quot;:0,&quot;publishStatus&quot;:1,&quot;newStatus&quot;:1,&quot;recommandStatus&quot;:1,&quot;verifyStatus&quot;:0,&quot;sort&quot;:0,&quot;sale&quot;:98,&quot;price&quot;:649.00,&quot;promotionPrice&quot;:null,&quot;giftGrowth&quot;:649,&quot;giftPoint&quot;:649,&quot;usePointLimit&quot;:0,&quot;subTitle&quot;:&quot;8天超长待机，137g轻巧机身，高通骁龙处理器小米6X低至1299，点击抢购&quot;,&quot;originalPrice&quot;:649.00,&quot;stock&quot;:100,&quot;lowStock&quot;:0,&quot;unit&quot;:&quot;&quot;,&quot;weight&quot;:0.00,&quot;previewStatus&quot;:0,&quot;serviceIds&quot;:&quot;&quot;,&quot;keywords&quot;:&quot;&quot;,&quot;note&quot;:&quot;&quot;,&quot;albumPics&quot;:&quot;&quot;,&quot;detailTitle&quot;:&quot;&quot;,&quot;promotionStartTime&quot;:null,&quot;promotionEndTime&quot;:null,&quot;promotionPerLimit&quot;:0,&quot;promotionType&quot;:4,&quot;brandName&quot;:&quot;小米&quot;,&quot;productCategoryName&quot;:&quot;手机通讯&quot;,&quot;description&quot;:null,&quot;detailDesc&quot;:null,&quot;detailHtml&quot;:null,&quot;detailMobileHtml&quot;:null},{&quot;id&quot;:29,&quot;brandId&quot;:51,&quot;productCategoryId&quot;:19,&quot;feightTemplateId&quot;:0,&quot;productAttributeCategoryId&quot;:3,&quot;name&quot;:&quot;Apple iPhone 8 Plus 64GB 红色特别版 移动联通电信4G手机&quot;,&quot;pic&quot;:&quot;http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5acc5248N6a5f81cd.jpg&quot;,&quot;productSn&quot;:&quot;7437799&quot;,&quot;deleteStatus&quot;:0,&quot;publishStatus&quot;:1,&quot;newStatus&quot;:1,&quot;recommandStatus&quot;:1,&quot;verifyStatus&quot;:0,&quot;sort&quot;:0,&quot;sale&quot;:97,&quot;price&quot;:5499.00,&quot;promotionPrice&quot;:4799.00,&quot;giftGrowth&quot;:5499,&quot;giftPoint&quot;:5499,&quot;usePointLimit&quot;:0,&quot;subTitle&quot;:&quot;【限时限量抢购】Apple产品年中狂欢节，好物尽享，美在智慧！速来 &gt;&gt; 勾选[保障服务][原厂保2年]，获得AppleCare+全方位服务计划，原厂延保售后无忧。&quot;,&quot;originalPrice&quot;:5499.00,&quot;stock&quot;:100,&quot;lowStock&quot;:0,&quot;unit&quot;:&quot;&quot;,&quot;weight&quot;:0.00,&quot;previewStatus&quot;:0,&quot;serviceIds&quot;:&quot;1,2,3&quot;,&quot;keywords&quot;:&quot;&quot;,&quot;note&quot;:&quot;&quot;,&quot;albumPics&quot;:&quot;&quot;,&quot;detailTitle&quot;:&quot;&quot;,&quot;promotionStartTime&quot;:&quot;2020-05-04T07:12:54.000+00:00&quot;,&quot;promotionEndTime&quot;:&quot;2020-05-29T16:00:00.000+00:00&quot;,&quot;promotionPerLimit&quot;:0,&quot;promotionType&quot;:1,&quot;brandName&quot;:&quot;苹果&quot;,&quot;productCategoryName&quot;:&quot;手机通讯&quot;,&quot;description&quot;:null,&quot;detailDesc&quot;:null,&quot;detailHtml&quot;:null,&quot;detailMobileHtml&quot;:null},{&quot;id&quot;:30,&quot;brandId&quot;:50,&quot;productCategoryId&quot;:8,&quot;feightTemplateId&quot;:0,&quot;productAttributeCategoryId&quot;:1,&quot;name&quot;:&quot;HLA海澜之家简约动物印花短袖T恤&quot;,&quot;pic&quot;:&quot;http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5ad83a4fN6ff67ecd.jpg!cc_350x449.jpg&quot;,&quot;productSn&quot;:&quot;HNTBJ2E042A&quot;,&quot;deleteStatus&quot;:0,&quot;publishStatus&quot;:1,&quot;newStatus&quot;:1,&quot;recommandStatus&quot;:1,&quot;verifyStatus&quot;:0,&quot;sort&quot;:0,&quot;sale&quot;:0,&quot;price&quot;:98.00,&quot;promotionPrice&quot;:null,&quot;giftGrowth&quot;:0,&quot;giftPoint&quot;:0,&quot;usePointLimit&quot;:0,&quot;subTitle&quot;:&quot;2018夏季新品微弹舒适新款短T男生 6月6日-6月20日，满300减30，参与互动赢百元礼券，立即分享赢大奖&quot;,&quot;originalPrice&quot;:98.00,&quot;stock&quot;:100,&quot;lowStock&quot;:0,&quot;unit&quot;:&quot;&quot;,&quot;weight&quot;:0.00,&quot;previewStatus&quot;:0,&quot;serviceIds&quot;:&quot;&quot;,&quot;keywords&quot;:&quot;&quot;,&quot;note&quot;:&quot;&quot;,&quot;albumPics&quot;:&quot;&quot;,&quot;detailTitle&quot;:&quot;&quot;,&quot;promotionStartTime&quot;:null,&quot;promotionEndTime&quot;:null,&quot;promotionPerLimit&quot;:0,&quot;promotionType&quot;:0,&quot;brandName&quot;:&quot;海澜之家&quot;,&quot;productCategoryName&quot;:&quot;T恤&quot;,&quot;description&quot;:null,&quot;detailDesc&quot;:null,&quot;detailHtml&quot;:null,&quot;detailMobileHtml&quot;:null},{&quot;id&quot;:31,&quot;brandId&quot;:50,&quot;productCategoryId&quot;:8,&quot;feightTemplateId&quot;:0,&quot;productAttributeCategoryId&quot;:1,&quot;name&quot;:&quot;HLA海澜之家蓝灰花纹圆领针织布短袖T恤&quot;,&quot;pic&quot;:&quot;http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5ac98b64N70acd82f.jpg!cc_350x449.jpg&quot;,&quot;productSn&quot;:&quot;HNTBJ2E080A&quot;,&quot;deleteStatus&quot;:0,&quot;publishStatus&quot;:1,&quot;newStatus&quot;:0,&quot;recommandStatus&quot;:0,&quot;verifyStatus&quot;:0,&quot;sort&quot;:0,&quot;sale&quot;:0,&quot;price&quot;:98.00,&quot;promotionPrice&quot;:null,&quot;giftGrowth&quot;:0,&quot;giftPoint&quot;:0,&quot;usePointLimit&quot;:0,&quot;subTitle&quot;:&quot;2018夏季新品短袖T恤男HNTBJ2E080A 蓝灰花纹80 175/92A/L80A 蓝灰花纹80 175/92A/L&quot;,&quot;originalPrice&quot;:98.00,&quot;stock&quot;:100,&quot;lowStock&quot;:0,&quot;unit&quot;:&quot;&quot;,&quot;weight&quot;:0.00,&quot;previewStatus&quot;:0,&quot;serviceIds&quot;:&quot;&quot;,&quot;keywords&quot;:&quot;&quot;,&quot;note&quot;:&quot;&quot;,&quot;albumPics&quot;:&quot;&quot;,&quot;detailTitle&quot;:&quot;&quot;,&quot;promotionStartTime&quot;:null,&quot;promotionEndTime&quot;:null,&quot;promotionPerLimit&quot;:0,&quot;promotionType&quot;:0,&quot;brandName&quot;:&quot;海澜之家&quot;,&quot;productCategoryName&quot;:&quot;T恤&quot;,&quot;description&quot;:null,&quot;detailDesc&quot;:null,&quot;detailHtml&quot;:null,&quot;detailMobileHtml&quot;:null}]}}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-2afb9050-6632-4bf5-89ee-b8854e9e263a">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >状态码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >业务码200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.2.1/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/v/bs4/dt-1.10.18/datatables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/remarkable/1.7.1/remarkable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.2/highlight.min.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<!-- Set slider initial position depending on the localstorage state -->
+
+<script>
+(function () {
+  var sliderChecked = true;
+  if (localStorage.getItem('theme') === 'theme-light') {
+    setTheme('theme-light');
+    sliderChecked = false;
+  } else {
+    setTheme('theme-dark');
+    sliderChecked = true;
+  }
+  $(document).ready( function () {
+    document.getElementById('slider').checked = sliderChecked;
+  });
+})();
+</script>
+
+<!-- Data Table Configuration -->
+
+<script>
+$(document).ready( function () {
+    $('.datatable').DataTable({
+        "retrieve": true,
+        "paging": false,
+        "info": false,
+        "fixedColumns":   {
+            "heightMatch": 'none'
+        }
+    });
+});
+</script>
+
+<!-- Tooltip Configuration -->
+
+<script>
+$(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip({
+        trigger : 'hover'
+    })
+})
+</script>
+
+<!-- Show/Hide The Folders -->
+
+<script>
+$('#openAll').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#folder-038ad776-ac54-48b2-9a11-da515b3567a1-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-038ad776-ac54-48b2-9a11-da515b3567a1-iteration-0').addClass('show')
+        $('#openAll').html("Collapse Folders");
+        break;
+    case 2:
+            $('#folder-038ad776-ac54-48b2-9a11-da515b3567a1-iteration-0').addClass('collapsed')
+            $('#folder-collapse-038ad776-ac54-48b2-9a11-da515b3567a1-iteration-0').removeClass('show')
+        $('#openAll').html("Expand Folders");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Requests -->
+
+<script>
+$('#openAllRequests').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#requests-7dabc433-2638-4830-96d5-93954078d494').removeClass('collapsed')
+            $('#collapse-7dabc433-2638-4830-96d5-93954078d494').removeClass('collapsed')
+            $('#requests-7dabc433-2638-4830-96d5-93954078d494').addClass('show')
+            $('#collapse-7dabc433-2638-4830-96d5-93954078d494').addClass('show')
+            $('#requests-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('collapsed')
+            $('#collapse-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('collapsed')
+            $('#requests-6ee9786f-829e-4399-b3de-c17911b18637').addClass('show')
+            $('#collapse-6ee9786f-829e-4399-b3de-c17911b18637').addClass('show')
+            $('#requests-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('collapsed')
+            $('#collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('collapsed')
+            $('#requests-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('show')
+            $('#collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('show')
+            $('#requests-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('collapsed')
+            $('#collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('collapsed')
+            $('#requests-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('show')
+            $('#collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('show')
+            $('#requests-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('collapsed')
+            $('#collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('collapsed')
+            $('#requests-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('show')
+            $('#collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('show')
+            $('#requests-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('collapsed')
+            $('#collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('collapsed')
+            $('#requests-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('show')
+            $('#collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('show')
+            $('#requests-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('collapsed')
+            $('#collapse-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('collapsed')
+            $('#requests-1c449246-961a-47c8-9312-8c84a400ff47').addClass('show')
+            $('#collapse-1c449246-961a-47c8-9312-8c84a400ff47').addClass('show')
+        $('#openAllRequests').html("Collapse Requests");
+        break;
+    case 2:
+            $('#requests-7dabc433-2638-4830-96d5-93954078d494').addClass('collapsed')
+            $('#collapse-7dabc433-2638-4830-96d5-93954078d494').addClass('collapsed')
+            $('#requests-7dabc433-2638-4830-96d5-93954078d494').removeClass('show')
+            $('#collapse-7dabc433-2638-4830-96d5-93954078d494').removeClass('show')
+            $('#requests-6ee9786f-829e-4399-b3de-c17911b18637').addClass('collapsed')
+            $('#collapse-6ee9786f-829e-4399-b3de-c17911b18637').addClass('collapsed')
+            $('#requests-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('show')
+            $('#collapse-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('show')
+            $('#requests-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('collapsed')
+            $('#collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('collapsed')
+            $('#requests-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('show')
+            $('#collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('show')
+            $('#requests-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('collapsed')
+            $('#collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('collapsed')
+            $('#requests-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('show')
+            $('#collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('show')
+            $('#requests-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('collapsed')
+            $('#collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('collapsed')
+            $('#requests-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('show')
+            $('#collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('show')
+            $('#requests-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('collapsed')
+            $('#collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('collapsed')
+            $('#requests-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('show')
+            $('#collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('show')
+            $('#requests-1c449246-961a-47c8-9312-8c84a400ff47').addClass('collapsed')
+            $('#collapse-1c449246-961a-47c8-9312-8c84a400ff47').addClass('collapsed')
+            $('#requests-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('show')
+            $('#collapse-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('show')
+        $('#openAllRequests').html("Expand Requests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Skipped Tests -->
+
+<script>
+$('#openAllSkipped').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#skipped-7dabc433-2638-4830-96d5-93954078d494').removeClass('collapsed')
+            $('#skipped-collapse-7dabc433-2638-4830-96d5-93954078d494').removeClass('collapsed')
+            $('#skipped-7dabc433-2638-4830-96d5-93954078d494').addClass('show')
+            $('#skipped-collapse-7dabc433-2638-4830-96d5-93954078d494').addClass('show')
+            $('#skipped-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('collapsed')
+            $('#skipped-collapse-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('collapsed')
+            $('#skipped-6ee9786f-829e-4399-b3de-c17911b18637').addClass('show')
+            $('#skipped-collapse-6ee9786f-829e-4399-b3de-c17911b18637').addClass('show')
+            $('#skipped-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('collapsed')
+            $('#skipped-collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('collapsed')
+            $('#skipped-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('show')
+            $('#skipped-collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('show')
+            $('#skipped-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('collapsed')
+            $('#skipped-collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('collapsed')
+            $('#skipped-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('show')
+            $('#skipped-collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('show')
+            $('#skipped-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('collapsed')
+            $('#skipped-collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('collapsed')
+            $('#skipped-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('show')
+            $('#skipped-collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('show')
+            $('#skipped-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('collapsed')
+            $('#skipped-collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('collapsed')
+            $('#skipped-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('show')
+            $('#skipped-collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('show')
+            $('#skipped-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('collapsed')
+            $('#skipped-collapse-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('collapsed')
+            $('#skipped-1c449246-961a-47c8-9312-8c84a400ff47').addClass('show')
+            $('#skipped-collapse-1c449246-961a-47c8-9312-8c84a400ff47').addClass('show')
+        $('#openAllSkipped').html("Collapse All Skipped Tests");
+        break;
+    case 2:
+            $('#skipped-7dabc433-2638-4830-96d5-93954078d494').addClass('collapsed')
+            $('#skipped-collapse-7dabc433-2638-4830-96d5-93954078d494').addClass('collapsed')
+            $('#skipped-7dabc433-2638-4830-96d5-93954078d494').removeClass('show')
+            $('#skipped-collapse-7dabc433-2638-4830-96d5-93954078d494').removeClass('show')
+            $('#skipped-6ee9786f-829e-4399-b3de-c17911b18637').addClass('collapsed')
+            $('#skipped-collapse-6ee9786f-829e-4399-b3de-c17911b18637').addClass('collapsed')
+            $('#skipped-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('show')
+            $('#skipped-collapse-6ee9786f-829e-4399-b3de-c17911b18637').removeClass('show')
+            $('#skipped-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('collapsed')
+            $('#skipped-collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').addClass('collapsed')
+            $('#skipped-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('show')
+            $('#skipped-collapse-8b61a8fa-79d2-4f74-a9ab-365637d2f714').removeClass('show')
+            $('#skipped-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('collapsed')
+            $('#skipped-collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').addClass('collapsed')
+            $('#skipped-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('show')
+            $('#skipped-collapse-50f65ee6-13ea-4a3e-80cc-9297b1b22811').removeClass('show')
+            $('#skipped-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('collapsed')
+            $('#skipped-collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').addClass('collapsed')
+            $('#skipped-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('show')
+            $('#skipped-collapse-4d292a46-0deb-4d33-adae-e6cb20cf7ac1').removeClass('show')
+            $('#skipped-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('collapsed')
+            $('#skipped-collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').addClass('collapsed')
+            $('#skipped-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('show')
+            $('#skipped-collapse-89b56b61-59eb-4c78-9854-792a9b9dcad6').removeClass('show')
+            $('#skipped-1c449246-961a-47c8-9312-8c84a400ff47').addClass('collapsed')
+            $('#skipped-collapse-1c449246-961a-47c8-9312-8c84a400ff47').addClass('collapsed')
+            $('#skipped-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('show')
+            $('#skipped-collapse-1c449246-961a-47c8-9312-8c84a400ff47').removeClass('show')
+        $('#openAllSkipped').html("Expand All Skipped Tests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Failures -->
+
+<script>
+$('#openAllFailed').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+let failedItemContent
+let failedItemHeading
+switch (clickCount){
+    case 1:
+        $('#openAllFailed').html("Collapse All Failed Tests");
+        break;
+    case 2:
+        $('#openAllFailed').html("Expand All Failed Tests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Pretty Print the Response Body-->
+
+<script>
+function isJSON(data)
+{
+    var ret = true;
+    try {
+            JSON.parse(data);
+    }catch(e) {
+            ret = false;
+    }
+    return ret;
+}
+
+function isXML(data)
+{
+    return (data.length > 0 && data[0] === '<');
+}
+
+// see https://gist.github.com/sente/1083506/d2834134cd070dbcc08bf42ee27dabb746a1c54d#gistcomment-2254622
+function formatXML(data) {
+    const PADDING = ' '.repeat(2); // set desired indent size here
+    const reg = /(>)(<)(\/*)/g;
+    let pad = 0;
+    xml = data.replace(reg, '$1\r\n$2$3');
+
+    return xml.split('\r\n').map((node, index) => {
+        let indent = 0;
+        if (node.match(/.+<\/\w[^>]*>$/)) {
+            indent = 0;
+        } else if (node.match(/^<\/\w/) && pad > 0) {
+            pad -= 1;
+        } else if (node.match(/^<\w[^>]*[^\/]>.*$/)) {
+            indent = 1;
+        } else {
+            indent = 0;
+        }
+
+        pad += indent;
+        return PADDING.repeat(pad - indent) + node;
+    }).join('\r\n');
+}
+
+$(".prettyPrint").each(function () {
+        var data = $(this).text();
+        // Verify whether data is JSON
+        if(isJSON(data))
+        {
+                obj = JSON.parse(data);
+                data = JSON.stringify(obj, null, 2);
+        }
+        else if(isXML(data)) {
+            data = formatXML(data);
+        }
+        $(this).text(data);
+});
+</script>
+
+
+<!-- Copy Response Body To Clipboard -->
+
+<script>
+    var clipboard = new ClipboardJS('.copyButton');
+
+    clipboard.on('success', function(e) {
+        e.clearSelection();
+        $(".copyButton").addClass("bg-success text-white")
+        e.trigger.textContent = '✔ Copied!';
+        window.setTimeout(function() {
+            $(".copyButton").removeClass("bg-success text-white")
+            e.trigger.textContent = 'Copy to Clipboard';
+        }, 2000);
+    });
+    clipboard.on('error', function(e) {
+        e.clearSelection();
+        $(".copyButton").addClass("bg-danger text-white")
+        e.trigger.textContent = '✗ Not Copied';
+        window.setTimeout(function() {
+            $(".copyButton").removeClass("bg-danger text-white")
+            e.trigger.textContent = 'Copy to Clipboard';
+        }, 2000);
+    });
+
+</script>
+
+<!-- Render the Description Markdown and link in the test failures -->
+
+<script>
+    const remarkable = new Remarkable();
+
+    const descriptions = document.querySelectorAll(".renderMarkdown");
+    descriptions.forEach(description => {
+        description.innerHTML = renderHtmlFromMarkdown(description.textContent);
+    });
+    function renderHtmlFromMarkdown(markdown) {
+        return remarkable.render(trim(markdown));
+    }
+    function trim(string) {
+        return string ? string.replace(/^ +| +$/gm, "") : string;
+    }
+</script>
+
+<!-- Show/Hide The Toggles When Scrolling The Page -->
+
+<script>
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    document.getElementById("topOfRequestsScreen").style.display = "block";
+    document.getElementById("topOfFailuresScreen").style.display = "block";
+    document.getElementById("topOfSkippedScreen").style.display = "block";
+    document.getElementById("openAll").style.display = "none";
+    document.getElementById("openAllRequests").style.display = "none";
+
+
+  } else {
+    document.getElementById("topOfRequestsScreen").style.display = "none";
+    document.getElementById("topOfFailuresScreen").style.display = "none";
+    document.getElementById("topOfSkippedScreen").style.display = "none";
+    document.getElementById("openAll").style.display = "block";
+    document.getElementById("openAllRequests").style.display = "block";
+
+  }
+}
+
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+</script>
+
+<!-- Creates The Iteration Tabs -->
+
+<script type="text/javascript">
+    "use strict";
+
+window.onload = function () {
+
+  // set display for all blocks of response
+  var allItems = document.querySelectorAll('[class*=iteration-]');
+  allItems.forEach(function(elem){
+    elem.style.display = 'block';
+  });
+
+   
+  let totalIterations = 1;
+   
+
+  let menu = document.querySelector('#execution-menu .nav');
+
+  for(var i = 0; i < totalIterations; i++)
+  {
+    let li = document.createElement('li');
+    li.appendChild(document.createTextNode((i + 1)));
+    li.setAttribute('id', 'iteration-' + i);
+    li.classList.add("custom-tab");
+    li.classList.add("itPassed");
+
+    li.addEventListener('click', function() {
+      //set display to none for all except row
+      let allItems = document.querySelectorAll('[class*=iteration-]:not(.row)');
+      allItems.forEach(function(elem) {
+        elem.style.display = 'none';
+      })
+
+      let allMenus = document.querySelectorAll('[id*=iteration-]');
+      allMenus.forEach(function(elem){
+        elem.style.borderBottom = 'none';
+      })
+
+      this.style.borderBottom = 'solid 3px #032a33';
+
+      let items = document.querySelectorAll("." + this.id + ':not(.row)');
+      items.forEach(function(elem) {
+        elem.style.display = elem.style.display == 'block' ? 'none' : 'block';
+      })
+    });
+    menu.appendChild(li);
+  }
+
+  //shows first tab data
+  document.getElementById('iteration-0').click();
+  document.getElementById('iterationSelected').innerHTML = `Iteration ${document.getElementById('iteration-0').innerHTML} selected`
+
+}
+</script>
+
+<!-- Create the Selected Iteration Label -->
+
+<script>
+$(document).ready(function(){
+    $(function() {
+        $("#iterationList li").click(function() {
+            document.getElementById('iterationSelected').innerHTML = "Iteration " + this.innerHTML + " selected"
+        });
+    });
+});
+</script>
+
+<!-- Filter Action for the Iterations -->
+
+<script>
+$("#filterInput").on("input paste", function() {
+    var value = $(this).val();
+    $("#iterationList li").filter(function() {
+	    $("#showOnlyFailures").data("clickCount") ? $("#showOnlyFailures").click():null;
+        $(this).toggle($(this).text().indexOf(value) > -1)
+    });
+});
+</script>
+
+<!-- Showing the Failed Interations -->
+
+<script>
+$('#showOnlyFailures').on('click', function(e) {
+    let clickCount = $(this).data("clickCount") || 1
+	$("#filterInput").val()!="" && clickCount==1 ? $("#filterInput").val('').trigger('input'): null;
+    let selectedIteration = $('#iterationList li').filter(function () {
+        return $(this).css('border-bottom').indexOf("solid") > -1 && $(this).hasClass('itFailed');
+    });
+    selectedIteration.length || clickCount > 1 ? null : $("#iterationList li.itFailed")[0].click()
+    $("#iterationList li.itPassed").toggle()
+    $("div.bg-success [id*=requests]").parents('[class^="row iteration-"]').toggle();
+    clickCount = clickCount > 1 ? 1 : ++clickCount;
+    clickCount > 1 ? $("#showOnlyFailures").html("Show All Iterations") : $("#showOnlyFailures").html("Show Failed Iterations");
+    $(this).data("clickCount", clickCount)
+})
+</script>
+</body>
+</html>

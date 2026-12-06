@@ -1,0 +1,947 @@
+{
+  "info": {
+    "_postman_id": "038ad776-ac54-48b2-9a11-da515b3567a1",
+    "name": "mall核心冒烟测试",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50507170"
+  },
+  "item": [
+    {
+      "name": "登录以后返回token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();\r",
+              "\r",
+              "pm.test(\"业务码200\", function () {\r",
+              "    pm.expect(json.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "if (json.code === 200) {\r",
+              "    // 只存纯 token，不存 tokenHead\r",
+              "    pm.environment.set(\"bearerToken\", json.data.token);\r",
+              "    console.log(\"bearerToken 已更新\");\r",
+              "}\r",
+              "\r",
+              "pm.test(\"登录成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"123456\",\n  \"username\": \"admin\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/admin/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "admin",
+            "login"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"string\",\n  \"username\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 5228,\n  \"message\": \"string\",\n  \"data\": \"\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "添加品牌",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"创建成功\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// 生成一个带时间戳的随机名称，确保每次都不一样\r",
+              "const uniqueName = \"AutoBrand_\" + Date.now();\r",
+              "pm.environment.set(\"newBrandName\", uniqueName);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"logo\": \"测试logo\",\n  \"name\": \"{{newBrandName}}\",\n  \"firstLetter\": \"t\",\n  \"sort\": 1,\n  \"factoryStatus\": 1,\n  \"showStatus\": 1,\n  \"bigPic\": \"string\",\n  \"brandStory\": \"string\"\n}\n",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/brand/create",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "brand",
+            "create"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logo\": \"string\",\n  \"name\": \"string\",\n  \"firstLetter\": \"string\",\n  \"sort\": 245,\n  \"factoryStatus\": 4971,\n  \"showStatus\": 1851,\n  \"bigPic\": \"string\",\n  \"brandStory\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/brand/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brand",
+                "create"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 5228,\n  \"message\": \"string\",\n  \"data\": \"\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "根据品牌名称分页获取品牌列表",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"查询成功\", function () {\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "// 只要查到了数据，就把第一条的 id 存起来\r",
+              "if (json.data && json.data.list.length > 0) {\r",
+              "    const newId = json.data.list[0].id;\r",
+              "    pm.environment.set(\"newBrandId\", newId);\r",
+              "    console.log(\"成功反查到新创建的 ID: \" + newId);\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/brand/list?keyword={{newBrandName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "brand",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "{{newBrandName}}"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/brand/list?keyword=string&showStatus=319&pageNum=1&pageSize=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brand",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "string"
+                },
+                {
+                  "key": "showStatus",
+                  "value": "319"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 1759,\n  \"message\": \"string\",\n  \"data\": {\n    \"pageNum\": 2530,\n    \"pageSize\": 5740,\n    \"totalPage\": 4519,\n    \"total\": 1264,\n    \"list\": [\n      {\n        \"id\": 9678,\n        \"name\": \"string\",\n        \"firstLetter\": \"string\",\n        \"sort\": 2502,\n        \"factoryStatus\": 1269,\n        \"showStatus\": 3344,\n        \"productCount\": 9837,\n        \"productCommentCount\": 8484,\n        \"logo\": \"string\",\n        \"bigPic\": \"string\",\n        \"brandStory\": \"string\"\n      },\n      {\n        \"id\": 8725,\n        \"name\": \"string\",\n        \"firstLetter\": \"string\",\n        \"sort\": 5595,\n        \"factoryStatus\": 8486,\n        \"showStatus\": 7281,\n        \"productCount\": 4733,\n        \"productCommentCount\": 4782,\n        \"logo\": \"string\",\n        \"bigPic\": \"string\",\n        \"brandStory\": \"string\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "批量删除品牌",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"业务码200\", function () {\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/brand/delete/batch?ids={{newBrandId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "brand",
+            "delete",
+            "batch"
+          ],
+          "query": [
+            {
+              "key": "ids",
+              "value": "{{newBrandId}}"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/brand/delete/batch?ids=6281",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brand",
+                "delete",
+                "batch"
+              ],
+              "query": [
+                {
+                  "key": "ids",
+                  "value": "6281"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 5228,\n  \"message\": \"string\",\n  \"data\": \"\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "查询订单",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"业务码200\", function () {\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/order/list?pageSize=5&pageNum=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "order",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "orderSn",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "receiverKeyword",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "1480",
+              "disabled": true
+            },
+            {
+              "key": "orderType",
+              "value": "4311",
+              "disabled": true
+            },
+            {
+              "key": "sourceType",
+              "value": "3462",
+              "disabled": true
+            },
+            {
+              "key": "createTime",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "pageSize",
+              "value": "5"
+            },
+            {
+              "key": "pageNum",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/order/list?orderSn=string&receiverKeyword=string&status=1480&orderType=4311&sourceType=3462&createTime=string&pageSize=5&pageNum=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "order",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "orderSn",
+                  "value": "string"
+                },
+                {
+                  "key": "receiverKeyword",
+                  "value": "string"
+                },
+                {
+                  "key": "status",
+                  "value": "1480"
+                },
+                {
+                  "key": "orderType",
+                  "value": "4311"
+                },
+                {
+                  "key": "sourceType",
+                  "value": "3462"
+                },
+                {
+                  "key": "createTime",
+                  "value": "string"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 3803,\n  \"message\": \"string\",\n  \"data\": {\n    \"pageNum\": 1111,\n    \"pageSize\": 8960,\n    \"totalPage\": 3112,\n    \"total\": 7408,\n    \"list\": [\n      {\n        \"id\": 738,\n        \"memberId\": 2911,\n        \"couponId\": 526,\n        \"orderSn\": \"string\",\n        \"createTime\": \"1970-12-24T20:52:01.800Z\",\n        \"memberUsername\": \"string\",\n        \"totalAmount\": 379.5565515379562,\n        \"payAmount\": 3337.091800101568,\n        \"freightAmount\": 176.13700930011245,\n        \"promotionAmount\": 235.51344129349337,\n        \"integrationAmount\": 6532.3567010899205,\n        \"couponAmount\": 3549.181947054851,\n        \"discountAmount\": 6788.584261880337,\n        \"payType\": 5441,\n        \"sourceType\": 5116,\n        \"status\": 9589,\n        \"orderType\": 7557,\n        \"deliveryCompany\": \"string\",\n        \"deliverySn\": \"string\",\n        \"autoConfirmDay\": 3701,\n        \"integration\": 4809,\n        \"growth\": 5631,\n        \"promotionInfo\": \"string\",\n        \"billType\": 6929,\n        \"billHeader\": \"string\",\n        \"billContent\": \"string\",\n        \"billReceiverPhone\": \"string\",\n        \"billReceiverEmail\": \"string\",\n        \"receiverName\": \"string\",\n        \"receiverPhone\": \"string\",\n        \"receiverPostCode\": \"string\",\n        \"receiverProvince\": \"string\",\n        \"receiverCity\": \"string\",\n        \"receiverRegion\": \"string\",\n        \"receiverDetailAddress\": \"string\",\n        \"note\": \"string\",\n        \"confirmStatus\": 8967,\n        \"deleteStatus\": 1390,\n        \"useIntegration\": 7270,\n        \"paymentTime\": \"1971-09-29T22:46:00.656Z\",\n        \"deliveryTime\": \"2025-08-13T05:11:17.188Z\",\n        \"receiveTime\": \"2011-02-17T01:55:28.512Z\",\n        \"commentTime\": \"2012-01-09T21:59:03.249Z\",\n        \"modifyTime\": \"1988-12-02T14:59:36.373Z\"\n      },\n      {\n        \"id\": 4915,\n        \"memberId\": 1281,\n        \"couponId\": 3659,\n        \"orderSn\": \"string\",\n        \"createTime\": \"2025-09-16T07:16:54.325Z\",\n        \"memberUsername\": \"string\",\n        \"totalAmount\": 3463.6388490775284,\n        \"payAmount\": 9997.882622751335,\n        \"freightAmount\": 3446.161677037447,\n        \"promotionAmount\": 1945.9618283186985,\n        \"integrationAmount\": 8813.389930711111,\n        \"couponAmount\": 8133.367769634417,\n        \"discountAmount\": 4483.169673441543,\n        \"payType\": 7906,\n        \"sourceType\": 7267,\n        \"status\": 805,\n        \"orderType\": 9477,\n        \"deliveryCompany\": \"string\",\n        \"deliverySn\": \"string\",\n        \"autoConfirmDay\": 9293,\n        \"integration\": 103,\n        \"growth\": 7871,\n        \"promotionInfo\": \"string\",\n        \"billType\": 2102,\n        \"billHeader\": \"string\",\n        \"billContent\": \"string\",\n        \"billReceiverPhone\": \"string\",\n        \"billReceiverEmail\": \"string\",\n        \"receiverName\": \"string\",\n        \"receiverPhone\": \"string\",\n        \"receiverPostCode\": \"string\",\n        \"receiverProvince\": \"string\",\n        \"receiverCity\": \"string\",\n        \"receiverRegion\": \"string\",\n        \"receiverDetailAddress\": \"string\",\n        \"note\": \"string\",\n        \"confirmStatus\": 2866,\n        \"deleteStatus\": 8595,\n        \"useIntegration\": 4711,\n        \"paymentTime\": \"1990-12-09T23:38:35.241Z\",\n        \"deliveryTime\": \"1959-08-06T15:02:59.717Z\",\n        \"receiveTime\": \"1953-03-06T16:32:55.321Z\",\n        \"commentTime\": \"1948-06-18T01:25:50.560Z\",\n        \"modifyTime\": \"1993-07-20T03:48:04.973Z\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "分页查询退货申请",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"业务码200\", function () {\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/returnApply/list?pageSize=5&pageNum=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "returnApply",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "3244",
+              "disabled": true
+            },
+            {
+              "key": "receiverKeyword",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "931",
+              "disabled": true
+            },
+            {
+              "key": "createTime",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "handleMan",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "handleTime",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "pageSize",
+              "value": "5"
+            },
+            {
+              "key": "pageNum",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/returnApply/list?id=3244&receiverKeyword=string&status=931&createTime=string&handleMan=string&handleTime=string&pageSize=5&pageNum=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "returnApply",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "3244"
+                },
+                {
+                  "key": "receiverKeyword",
+                  "value": "string"
+                },
+                {
+                  "key": "status",
+                  "value": "931"
+                },
+                {
+                  "key": "createTime",
+                  "value": "string"
+                },
+                {
+                  "key": "handleMan",
+                  "value": "string"
+                },
+                {
+                  "key": "handleTime",
+                  "value": "string"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 3245,\n  \"message\": \"string\",\n  \"data\": {\n    \"pageNum\": 1540,\n    \"pageSize\": 7343,\n    \"totalPage\": 3771,\n    \"total\": 759,\n    \"list\": [\n      {\n        \"id\": 5096,\n        \"orderId\": 3939,\n        \"companyAddressId\": 3070,\n        \"productId\": 445,\n        \"orderSn\": \"string\",\n        \"createTime\": \"1968-10-30T11:59:18.267Z\",\n        \"memberUsername\": \"string\",\n        \"returnAmount\": 9627.348611822841,\n        \"returnName\": \"string\",\n        \"returnPhone\": \"string\",\n        \"status\": 5815,\n        \"handleTime\": \"1959-06-27T08:50:00.014Z\",\n        \"productPic\": \"string\",\n        \"productName\": \"string\",\n        \"productBrand\": \"string\",\n        \"productAttr\": \"string\",\n        \"productCount\": 5191,\n        \"productPrice\": 212.39712051526416,\n        \"productRealPrice\": 5748.181629644005,\n        \"reason\": \"string\",\n        \"description\": \"string\",\n        \"proofPics\": \"string\",\n        \"handleNote\": \"string\",\n        \"handleMan\": \"string\",\n        \"receiveMan\": \"string\",\n        \"receiveTime\": \"2003-01-25T03:44:46.349Z\",\n        \"receiveNote\": \"string\"\n      },\n      {\n        \"id\": 8803,\n        \"orderId\": 9329,\n        \"companyAddressId\": 3106,\n        \"productId\": 5592,\n        \"orderSn\": \"string\",\n        \"createTime\": \"1985-07-01T04:55:24.221Z\",\n        \"memberUsername\": \"string\",\n        \"returnAmount\": 5307.6608643473055,\n        \"returnName\": \"string\",\n        \"returnPhone\": \"string\",\n        \"status\": 4567,\n        \"handleTime\": \"2018-09-04T07:24:51.908Z\",\n        \"productPic\": \"string\",\n        \"productName\": \"string\",\n        \"productBrand\": \"string\",\n        \"productAttr\": \"string\",\n        \"productCount\": 4178,\n        \"productPrice\": 8602.018957325228,\n        \"productRealPrice\": 1405.7947489160317,\n        \"reason\": \"string\",\n        \"description\": \"string\",\n        \"proofPics\": \"string\",\n        \"handleNote\": \"string\",\n        \"handleMan\": \"string\",\n        \"receiveMan\": \"string\",\n        \"receiveTime\": \"1997-07-16T09:15:09.089Z\",\n        \"receiveNote\": \"string\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "查询商品",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"业务码200\", function () {\r",
+              "    pm.expect(pm.response.json().code).to.eql(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/product/list?pageSize=5&pageNum=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "product",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "publishStatus",
+              "value": "4629",
+              "disabled": true
+            },
+            {
+              "key": "verifyStatus",
+              "value": "5102",
+              "disabled": true
+            },
+            {
+              "key": "keyword",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "productSn",
+              "value": "string",
+              "disabled": true
+            },
+            {
+              "key": "productCategoryId",
+              "value": "1826",
+              "disabled": true
+            },
+            {
+              "key": "brandId",
+              "value": "9143",
+              "disabled": true
+            },
+            {
+              "key": "pageSize",
+              "value": "5"
+            },
+            {
+              "key": "pageNum",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/product/list?publishStatus=4629&verifyStatus=5102&keyword=string&productSn=string&productCategoryId=1826&brandId=9143&pageSize=5&pageNum=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "product",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "publishStatus",
+                  "value": "4629"
+                },
+                {
+                  "key": "verifyStatus",
+                  "value": "5102"
+                },
+                {
+                  "key": "keyword",
+                  "value": "string"
+                },
+                {
+                  "key": "productSn",
+                  "value": "string"
+                },
+                {
+                  "key": "productCategoryId",
+                  "value": "1826"
+                },
+                {
+                  "key": "brandId",
+                  "value": "9143"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "pageNum",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 5594,\n  \"message\": \"string\",\n  \"data\": {\n    \"pageNum\": 7162,\n    \"pageSize\": 5090,\n    \"totalPage\": 4376,\n    \"total\": 6763,\n    \"list\": [\n      {\n        \"id\": 3110,\n        \"brandId\": 3344,\n        \"productCategoryId\": 9360,\n        \"feightTemplateId\": 7642,\n        \"productAttributeCategoryId\": 7362,\n        \"name\": \"string\",\n        \"pic\": \"string\",\n        \"productSn\": \"string\",\n        \"deleteStatus\": 1270,\n        \"publishStatus\": 6776,\n        \"newStatus\": 2729,\n        \"recommandStatus\": 1830,\n        \"verifyStatus\": 964,\n        \"sort\": 5197,\n        \"sale\": 1634,\n        \"price\": 2783.946538324582,\n        \"promotionPrice\": 2381.588138458697,\n        \"giftGrowth\": 4487,\n        \"giftPoint\": 1584,\n        \"usePointLimit\": 3639,\n        \"subTitle\": \"string\",\n        \"originalPrice\": 3269.028806223433,\n        \"stock\": 2695,\n        \"lowStock\": 4074,\n        \"unit\": \"string\",\n        \"weight\": 8862.005479780872,\n        \"previewStatus\": 4391,\n        \"serviceIds\": \"string\",\n        \"keywords\": \"string\",\n        \"note\": \"string\",\n        \"albumPics\": \"string\",\n        \"detailTitle\": \"string\",\n        \"promotionStartTime\": \"1988-04-30T08:22:16.862Z\",\n        \"promotionEndTime\": \"1982-06-24T01:16:03.914Z\",\n        \"promotionPerLimit\": 7150,\n        \"promotionType\": 8724,\n        \"brandName\": \"string\",\n        \"productCategoryName\": \"string\",\n        \"description\": \"string\",\n        \"detailDesc\": \"string\",\n        \"detailHtml\": \"string\",\n        \"detailMobileHtml\": \"string\"\n      },\n      {\n        \"id\": 4134,\n        \"brandId\": 3626,\n        \"productCategoryId\": 2552,\n        \"feightTemplateId\": 8533,\n        \"productAttributeCategoryId\": 794,\n        \"name\": \"string\",\n        \"pic\": \"string\",\n        \"productSn\": \"string\",\n        \"deleteStatus\": 5322,\n        \"publishStatus\": 3953,\n        \"newStatus\": 7077,\n        \"recommandStatus\": 2232,\n        \"verifyStatus\": 4530,\n        \"sort\": 8997,\n        \"sale\": 5745,\n        \"price\": 2922.031174573574,\n        \"promotionPrice\": 9486.53598440815,\n        \"giftGrowth\": 8791,\n        \"giftPoint\": 7240,\n        \"usePointLimit\": 6624,\n        \"subTitle\": \"string\",\n        \"originalPrice\": 7007.238802285252,\n        \"stock\": 4267,\n        \"lowStock\": 816,\n        \"unit\": \"string\",\n        \"weight\": 2493.870521201971,\n        \"previewStatus\": 4750,\n        \"serviceIds\": \"string\",\n        \"keywords\": \"string\",\n        \"note\": \"string\",\n        \"albumPics\": \"string\",\n        \"detailTitle\": \"string\",\n        \"promotionStartTime\": \"1987-04-10T04:19:08.469Z\",\n        \"promotionEndTime\": \"1954-09-23T21:11:30.192Z\",\n        \"promotionPerLimit\": 7555,\n        \"promotionType\": 3281,\n        \"brandName\": \"string\",\n        \"productCategoryName\": \"string\",\n        \"description\": \"string\",\n        \"detailDesc\": \"string\",\n        \"detailHtml\": \"string\",\n        \"detailMobileHtml\": \"string\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
